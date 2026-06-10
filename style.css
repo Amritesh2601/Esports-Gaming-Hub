@@ -1,0 +1,141 @@
+/* 1. FONTS & GLOBAL SETTINGS */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+html {
+    scroll-behavior: smooth; /* Smooth scrolling for anchor links */
+}
+
+body { 
+    font-family: 'Inter', sans-serif; 
+    min-height: 100vh; 
+    background-color: #111827; /* Matches bg-gray-900 */
+}
+
+/* 2. PROFILE BUTTON STYLES (New) */
+#profileBtn {
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+#profileBtn:hover {
+    /* Indigo Glow Effect */
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.5); 
+    border-color: #818cf8; /* Lighter indigo border */
+    transform: translateY(-1px);
+}
+
+#profileBtn:active {
+    transform: translateY(1px);
+    box-shadow: none;
+}
+
+/* 3. HERO SECTION */
+.hero { 
+    /* Dark gradient background */
+    background: linear-gradient(135deg, #1f2937 0%, #0f172a 100%); 
+    position: relative; 
+    overflow: hidden; 
+    border-bottom: 4px solid #4f46e5; /* Indigo bottom border */
+}
+
+/* 4. LOGO ICON */
+.logo-icon { 
+    background-color: #4f46e5; 
+    color: white; 
+    /* Increased size for better visibility and square proportions */
+    width: 32px; /* Increased from 8px */
+    height: 32px; /* Increased from 8px */
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-weight: 800; 
+    border-radius: 6px;
+    box-shadow: 0 0 10px rgba(79, 70, 229, 0.5); /* Added subtle glow */
+}
+
+/* 5. CARD HOVER EFFECTS */
+.tournament-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tournament-card:hover { 
+    transform: translateY(-5px); 
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5); /* Darker shadow for depth */
+}
+
+/* NEW: Social Media Icon Sizing */
+.social-icon-img {
+    width: 24px; /* Set a consistent size */
+    height: 24px;
+    object-fit: contain; /* Ensures the image fits without distortion */
+    filter: grayscale(100%) brightness(1.5); /* Makes icons look cohesive in dark mode */
+    transition: filter 0.2s ease;
+}
+
+.social-icon-img:hover {
+    filter: grayscale(0%) brightness(1.1); /* Colorize slightly on hover */
+}
+
+
+/* 6. CUSTOM SCROLLBAR (Essential for Dark Mode) */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1f2937; /* Dark Gray */
+}
+
+::-webkit-scrollbar-thumb {
+    background: #4f46e5; /* Indigo-600 */
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #4338ca; /* Indigo-700 */
+}
+
+/* 7. MODAL ANIMATIONS */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translate(-50%, -45%); }
+    to { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+#registerModal:not(.hidden), 
+#loginModal:not(.hidden), 
+#createTournamentModal:not(.hidden),
+#profileModal:not(.hidden) { /* Added profileModal to the animation */
+    animation: fadeIn 0.3s ease-out forwards;
+}
+
+/* 8. CONTACT FORM STYLES (Added for Interactivity and Errors) */
+
+/* Style for the input field that has a validation error */
+.input-error {
+    /* Using a distinct red border for error feedback */
+    border-color: #dc2626 !important; /* Tailwind red-600 */
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.3); /* Soft red glow on error */
+}
+
+/* Style for the error message text (matching text-red-400 in HTML) */
+.error-message {
+    color: #f87171; /* Tailwind red-400 */
+    font-size: 0.875rem; /* text-sm */
+    font-weight: 500;
+}
+
+/* Ensure placeholder text is readable */
+input::placeholder,
+textarea::placeholder {
+    color: #9ca3af; /* Tailwind gray-400 */
+}
+
+/* Custom focus styles for the contact form fields to match the green primary button */
+#contact-us input[type="text"]:focus,
+#contact-us input[type="email"]:focus,
+#contact-us textarea:focus {
+    /* The Tailwind classes in your HTML already handle this, but adding custom CSS for robustness */
+    border-color: #10b981; /* Tailwind emerald-500 (green) */
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.5); /* Green glow */
+}
